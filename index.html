@@ -55,6 +55,7 @@ button:active{transform:scale(.98)}button.secondary{background:#293951;border:1p
 </form>
 <button class="mic" id="mic" type="button">🎙  Начать говорить</button>
 <div class="status" id="voice-status" role="status">Голосовой ввод выключен. Нажми кнопку, чтобы начать.</div>
+<button class="secondary" id="speak" type="button" style="width:100%;margin-top:9px">🔊 Озвучить приветствие</button>
 </section>
 <section class="card">
 <h2>Твоя Капсула Мини</h2>
@@ -73,8 +74,13 @@ button:active{transform:scale(.98)}button.secondary{background:#293951;border:1p
 <script>
 const chat=document.getElementById('chat');
 const input=document.getElementById('message');
-const status=document.getElementById('voice-status');\nlet recognition=null;\nlet listening=false;\nconst micButton=document.getElementById('mic');\nfunction setListening(value){listening=value;micButton.textContent=value?'■ Остановить прослушивание':'🎙 Начать говорить';}
+const status=document.getElementById('voice-status');
+let recognition=null;
+let listening=false;
+const micButton=document.getElementById('mic');
+function setListening(value){listening=value;micButton.textContent=value?'■ Остановить прослушивание':'🎙 Начать говорить';}
 function addBubble(text,kind){const node=document.createElement('div');node.className='bubble '+kind;node.textContent=text;chat.appendChild(node);chat.scrollTop=chat.scrollHeight;}
+document.getElementById('speak').addEventListener('click',()=>{if(!('speechSynthesis' in window)){status.textContent='Озвучивание не поддерживается этим браузером.';return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance('Привет! Я Marusya MOD PRO. Рада помочь. Пока это демонстрационный интерфейс.');utterance.lang='ru-RU';utterance.rate=1;window.speechSynthesis.speak(utterance);status.textContent='Воспроизвожу приветствие через динамик iPhone.';});
 document.getElementById('form').addEventListener('submit',event=>{event.preventDefault();const text=input.value.trim();if(!text)return;addBubble(text,'user');input.value='';addBubble('Сообщение отображено в прототипе. Искусственный интеллект пока не подключён.','assistant');});
 micButton.addEventListener('click',()=>{if(listening&&recognition){recognition.stop();return;}const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){status.textContent='В этом Safari голосовой ввод сайта не поддерживается. Нажми микрофон на клавиатуре iPhone — это самый простой вариант.';input.focus();return;}try{recognition=new Recognition();recognition.lang='ru-RU';recognition.interimResults=false;recognition.continuous=false;recognition.onstart=()=>{setListening(true);status.textContent='Слушаю… Говори сейчас.';};recognition.onresult=event=>{const spoken=event.results?.[0]?.[0]?.transcript;if(spoken){input.value=spoken;status.textContent='Готово! Проверь текст и нажми «Отправить».';input.focus();}};recognition.onerror=event=>{status.textContent=event.error==='not-allowed'?'Нет доступа к микрофону. Разреши Safari использовать микрофон в настройках сайта.':'Не удалось распознать речь. Попробуй микрофон клавиатуры iPhone.';};recognition.onend=()=>{setListening(false);if(status.textContent==='Слушаю… Говори сейчас.')status.textContent='Прослушивание завершено. Можешь попробовать ещё раз.';};recognition.start();}catch(error){setListening(false);status.textContent='Не удалось запустить микрофон. Используй диктовку клавиатуры iPhone.';}});
 document.getElementById('bluetooth').addEventListener('click',()=>{document.getElementById('device-status').textContent='Открой Настройки iPhone → Bluetooth и выбери Капсулу, если она доступна для сопряжения. Safari не может напрямую управлять настройками колонки.';});
