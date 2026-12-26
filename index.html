@@ -53,8 +53,8 @@ button:active{transform:scale(.98)}button.secondary{background:#293951;border:1p
 <input id="message" autocomplete="off" placeholder="Напиши сообщение…" aria-label="Твоё сообщение">
 <button type="submit">Отправить</button>
 </form>
-<button class="mic" id="mic" type="button">🎙  Голосовой ввод</button>
-<div class="status" id="voice-status">Нажми кнопку, чтобы попробовать голосовой ввод. Если Safari его не поддерживает, используй микрофон клавиатуры iPhone.</div>
+<button class="mic" id="mic" type="button">🎙  Начать говорить</button>
+<div class="status" id="voice-status" role="status">Голосовой ввод выключен. Нажми кнопку, чтобы начать.</div>
 </section>
 <section class="card">
 <h2>Твоя Капсула Мини</h2>
@@ -73,10 +73,10 @@ button:active{transform:scale(.98)}button.secondary{background:#293951;border:1p
 <script>
 const chat=document.getElementById('chat');
 const input=document.getElementById('message');
-const status=document.getElementById('voice-status');
+const status=document.getElementById('voice-status');\nlet recognition=null;\nlet listening=false;\nconst micButton=document.getElementById('mic');\nfunction setListening(value){listening=value;micButton.textContent=value?'■ Остановить прослушивание':'🎙 Начать говорить';}
 function addBubble(text,kind){const node=document.createElement('div');node.className='bubble '+kind;node.textContent=text;chat.appendChild(node);chat.scrollTop=chat.scrollHeight;}
 document.getElementById('form').addEventListener('submit',event=>{event.preventDefault();const text=input.value.trim();if(!text)return;addBubble(text,'user');input.value='';addBubble('Сообщение отображено в прототипе. Искусственный интеллект пока не подключён.','assistant');});
-document.getElementById('mic').addEventListener('click',()=>{const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){status.textContent='Голосовой ввод через сайт недоступен в этом Safari. Нажми микрофон на клавиатуре iPhone.';input.focus();return;}const recognition=new Recognition();recognition.lang='ru-RU';recognition.interimResults=false;recognition.onstart=()=>status.textContent='Слушаю…';recognition.onresult=event=>{input.value=event.results[0][0].transcript;status.textContent='Речь распознана. Нажми «Отправить».';};recognition.onerror=()=>status.textContent='Не удалось распознать речь. Попробуй микрофон клавиатуры iPhone.';recognition.onend=()=>{if(status.textContent==='Слушаю…')status.textContent='Ожидаю команду.';};recognition.start();});
+micButton.addEventListener('click',()=>{if(listening&&recognition){recognition.stop();return;}const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){status.textContent='В этом Safari голосовой ввод сайта не поддерживается. Нажми микрофон на клавиатуре iPhone — это самый простой вариант.';input.focus();return;}try{recognition=new Recognition();recognition.lang='ru-RU';recognition.interimResults=false;recognition.continuous=false;recognition.onstart=()=>{setListening(true);status.textContent='Слушаю… Говори сейчас.';};recognition.onresult=event=>{const spoken=event.results?.[0]?.[0]?.transcript;if(spoken){input.value=spoken;status.textContent='Готово! Проверь текст и нажми «Отправить».';input.focus();}};recognition.onerror=event=>{status.textContent=event.error==='not-allowed'?'Нет доступа к микрофону. Разреши Safari использовать микрофон в настройках сайта.':'Не удалось распознать речь. Попробуй микрофон клавиатуры iPhone.';};recognition.onend=()=>{setListening(false);if(status.textContent==='Слушаю… Говори сейчас.')status.textContent='Прослушивание завершено. Можешь попробовать ещё раз.';};recognition.start();}catch(error){setListening(false);status.textContent='Не удалось запустить микрофон. Используй диктовку клавиатуры iPhone.';}});
 document.getElementById('bluetooth').addEventListener('click',()=>{document.getElementById('device-status').textContent='Открой Настройки iPhone → Bluetooth и выбери Капсулу, если она доступна для сопряжения. Safari не может напрямую управлять настройками колонки.';});
 document.getElementById('music').addEventListener('click',()=>{document.getElementById('device-status').textContent='Скажи колонке: «Маруся, включи музыку». Это штатная команда VK Капсулы Мини.';});
 </script>
