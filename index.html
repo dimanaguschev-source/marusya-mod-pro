@@ -1,115 +1,84 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#10131d">
-  <meta name="description" content="Marusya MOD PRO — голосовой интерфейс для VK Капсулы Мини и ChatGPT.">
-  <title>Marusya MOD PRO</title>
-  <style>
-    :root{color-scheme:dark;--bg:#10131d;--panel:#1a2030;--muted:#a8b0c2;--line:#30394d;--accent:#8b78ff;--text:#f6f7fb}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252342 0,#10131d 48%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-    main{max-width:680px;margin:0 auto;padding:24px 0 36px}header{text-align:center;padding:18px 8px 24px}
-    .orb{width:76px;height:76px;margin:0 auto 14px;border-radius:26px;background:linear-gradient(145deg,#a18cff,#5742c8);display:grid;place-items:center;font-size:34px;box-shadow:0 12px 40px #7863ff45}
-    h1{font-size:26px;margin:0 0 7px;letter-spacing:.2px}.sub{color:var(--muted);font-size:14px}
-    .card{background:#1a2030eF;border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0002}
-    h2{font-size:18px;margin:0 0 14px}.hint{font-size:13px;color:var(--muted);line-height:1.5}
-    .chat{min-height:110px;max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0}
-    .bubble{padding:12px 14px;border-radius:16px;line-height:1.45;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
-    .assistant{background:#2a3042;align-self:flex-start}.user{background:#5142a6;align-self:flex-end}
-    .compose{display:flex;gap:8px}.compose input{min-width:0;flex:1}
-    input{width:100%;border:1px solid var(--line);border-radius:14px;background:#111622;color:var(--text);padding:14px;font-size:16px;outline:none}
-    button{border:0;border-radius:14px;background:var(--accent);color:white;padding:13px 16px;font-size:15px;font-weight:600}
-    button:disabled{opacity:.5}.secondary{background:#30394d}.mic{width:100%;min-height:58px;font-size:17px}
-    .status{color:var(--muted);font-size:13px;margin-top:10px;min-height:18px}
-    .device{display:flex;align-items:center;gap:13px}.device-icon{width:48px;height:48px;border-radius:15px;background:#30394d;display:grid;place-items:center;font-size:24px}
-    .device strong{display:block;margin-bottom:4px}.device small{color:var(--muted)}
-    .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-    .foot{font-size:12px;color:#8992a6;text-align:center;padding:14px 8px;line-height:1.5}
-    @media(max-width:380px){.compose{flex-wrap:wrap}.compose input{flex-basis:100%}.actions{grid-template-columns:1fr}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="Marusya MOD PRO — современный интерфейс голосового помощника для iPhone и VK Капсулы Мини.">
+<title>Marusya MOD PRO</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1220;--panel:#171f31;--muted:#aab5ca;--line:#2a3851;--text:#f7f9ff;--violet:#8d7cff;--cyan:#5bd9e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% -10%,#283e70 0,#111a2b 38%,var(--bg) 75%)}
+main{max-width:620px;margin:auto;padding:20px 0 34px}
+header{text-align:center;padding:20px 8px 26px}
+.orb{width:104px;height:104px;margin:0 auto 18px;border-radius:36px;display:grid;place-items:center;font-size:43px;background:radial-gradient(circle at 35% 25%,#d4faff 0,#83dff2 16%,#8175ff 48%,#4537a9 78%);box-shadow:0 0 28px #6d8dff80,0 0 75px #5bd9e833,inset 0 2px 12px #fff8;position:relative}
+.orb:after{content:"";position:absolute;inset:-7px;border:1px solid #a6b9ff55;border-radius:42px}
+h1{font-size:27px;letter-spacing:.2px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 12px;border:1px solid #3c526e;border-radius:99px;background:#17283b;color:#c9f8ff;font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:#61dfb1;box-shadow:0 0 9px #61dfb1}
+.card{margin:12px 0;padding:19px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(145deg,#1a2639f5,#141c2cf5);box-shadow:0 16px 40px #0003}
+h2{font-size:18px;margin:0 0 13px}.hint{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.chat{min-height:100px;max-height:40vh;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.bubble{padding:12px 14px;border-radius:17px;line-height:1.45;max-width:91%;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant{background:#26364b;border:1px solid #354c68;align-self:flex-start}.user{background:linear-gradient(120deg,#6758d9,#486bd0);align-self:flex-end}
+.compose{display:flex;gap:8px}input{min-width:0;flex:1;width:100%;border:1px solid #3a4962;border-radius:16px;background:#0e1726;color:var(--text);padding:15px;font-size:16px;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #5bd9e81c}
+button{border:0;border-radius:15px;padding:13px 16px;font-size:14px;font-weight:650;color:white;background:linear-gradient(120deg,#8172ff,#5d6ee5);cursor:pointer}
+button:active{transform:scale(.98)}button.secondary{background:#293951;border:1px solid #405572}
+.mic{width:100%;min-height:54px;margin-top:10px;font-size:16px;background:linear-gradient(110deg,#277d9a,#6358c8)}
+.status{min-height:18px;margin-top:10px;color:var(--muted);font-size:12px;line-height:1.4}
+.device{display:flex;align-items:center;gap:13px}.device-icon{width:50px;height:50px;flex:none;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#334a68,#202d43);font-size:25px}
+.device strong{display:block;margin-bottom:4px}.device small{color:var(--muted);line-height:1.4}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.foot{text-align:center;color:#8390a8;font-size:12px;line-height:1.55;padding:16px 8px}
+@media(max-width:390px){.compose{flex-wrap:wrap}.compose input{flex-basis:100%}.compose button{width:100%}.actions{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="orb" aria-hidden="true">✦</div>
-    <h1>Marusya MOD PRO</h1>
-    <div class="sub">Твой дополнительный голосовой помощник</div>
-  </header>
-
-  <section class="card" aria-labelledby="chat-title">
-    <h2 id="chat-title">Разговор с помощником</h2>
-    <p class="hint">Это первый экран приложения. Подключение настоящего ChatGPT будет добавлено через защищённый сервер — секретный API-ключ нельзя хранить в этом сайте.</p>
-    <div class="chat" id="chat" aria-live="polite">
-      <div class="bubble assistant">Привет! Я Marusya MOD PRO. Пока доступен интерфейс и ввод сообщений. Следующим этапом подключим интеллект ChatGPT.</div>
-    </div>
-    <form class="compose" id="form">
-      <input id="message" autocomplete="off" placeholder="Напиши сообщение…" aria-label="Твоё сообщение">
-      <button type="submit">Отправить</button>
-    </form>
-    <button class="mic secondary" id="mic" type="button" style="margin-top:10px">🎙 Голосовой ввод</button>
-    <div class="status" id="voice-status">Голосовой ввод проверяется браузером.</div>
-  </section>
-
-  <section class="card">
-    <h2>VK Капсула Мини</h2>
-    <div class="device">
-      <div class="device-icon">🔊</div>
-      <div><strong>Колонка не изменяется</strong><small>Заводская Маруся продолжает работать отдельно</small></div>
-    </div>
-    <div class="actions">
-      <button class="secondary" id="bluetooth" type="button">Как подключить звук</button>
-      <button class="secondary" id="music" type="button">Команда для музыки</button>
-    </div>
-    <div class="status" id="device-status">Управление колонкой напрямую из Safari пока не подключено.</div>
-  </section>
-
-  <p class="foot">Marusya MOD PRO · ранний прототип · iPhone / Safari<br>Не является официальным приложением VK или продуктом VK.</p>
+<header>
+<div class="orb" aria-hidden="true">✦</div>
+<h1>Marusya MOD PRO</h1>
+<div class="sub">Твой личный голосовой интерфейс</div>
+<div class="pill"><span class="dot"></span> Интерфейс готов к работе</div>
+</header>
+<section class="card" aria-labelledby="chat-title">
+<h2 id="chat-title">Чем могу помочь?</h2>
+<p class="hint">Здесь будет твой центр общения с помощником. Сейчас доступны оформление, ввод текста и голосовая диктовка — подключение AI пока не выполняется.</p>
+<div class="chat" id="chat" aria-live="polite">
+<div class="bubble assistant">Привет! Я Marusya MOD PRO ✨ Напиши сообщение или воспользуйся голосовым вводом.</div>
+</div>
+<form class="compose" id="form">
+<input id="message" autocomplete="off" placeholder="Напиши сообщение…" aria-label="Твоё сообщение">
+<button type="submit">Отправить</button>
+</form>
+<button class="mic" id="mic" type="button">🎙  Голосовой ввод</button>
+<div class="status" id="voice-status">Нажми кнопку, чтобы попробовать голосовой ввод. Если Safari его не поддерживает, используй микрофон клавиатуры iPhone.</div>
+</section>
+<section class="card">
+<h2>Твоя Капсула Мини</h2>
+<div class="device">
+<div class="device-icon">🔊</div>
+<div><strong>VK Капсула Мини</strong><small>Штатная Маруся продолжает работать как обычно</small></div>
+</div>
+<div class="actions">
+<button class="secondary" id="bluetooth" type="button">Подключение Bluetooth</button>
+<button class="secondary" id="music" type="button">Команда для музыки</button>
+</div>
+<div class="status" id="device-status">Колонка не прошивается и не изменяется этим сайтом.</div>
+</section>
+<p class="foot">Marusya MOD PRO · обновлённый интерфейс · iPhone / Safari<br>Не является официальным приложением VK.</p>
 </main>
 <script>
-  const chat = document.getElementById('chat');
-  const input = document.getElementById('message');
-  const status = document.getElementById('voice-status');
-  function addBubble(text, kind) {
-    const node = document.createElement('div');
-    node.className = 'bubble ' + kind;
-    node.textContent = text;
-    chat.appendChild(node);
-    chat.scrollTop = chat.scrollHeight;
-  }
-  document.getElementById('form').addEventListener('submit', event => {
-    event.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
-    addBubble(text, 'user');
-    input.value = '';
-    addBubble('Сообщение принято интерфейсом. Ответ ChatGPT появится после подключения защищённого серверного API.', 'assistant');
-  });
-  document.getElementById('mic').addEventListener('click', () => {
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Recognition) {
-      status.textContent = 'Safari на этом iPhone не предоставляет распознавание речи сайту. Нажми на микрофон клавиатуры iPhone в поле сообщения — это работает как диктовка.';
-      input.focus();
-      return;
-    }
-    const recognition = new Recognition();
-    recognition.lang = 'ru-RU';
-    recognition.interimResults = false;
-    recognition.onstart = () => status.textContent = 'Слушаю…';
-    recognition.onresult = event => {
-      input.value = event.results[0][0].transcript;
-      status.textContent = 'Речь распознана. Нажми «Отправить».';
-    };
-    recognition.onerror = () => status.textContent = 'Не удалось распознать речь. Попробуй диктовку на клавиатуре iPhone.';
-    recognition.onend = () => { if (status.textContent === 'Слушаю…') status.textContent = 'Ожидаю команду.'; };
-    recognition.start();
-  });
-  document.getElementById('bluetooth').addEventListener('click', () => {
-    document.getElementById('device-status').textContent = 'Открой Настройки iPhone → Bluetooth и выбери VK Капсулу, если она доступна для сопряжения. Safari не может напрямую перенастраивать колонку.';
-  });
-  document.getElementById('music').addEventListener('click', () => {
-    document.getElementById('device-status').textContent = 'Скажи колонке: «Маруся, включи музыку». Это использует штатную функцию колонки.';
-  });
+const chat=document.getElementById('chat');
+const input=document.getElementById('message');
+const status=document.getElementById('voice-status');
+function addBubble(text,kind){const node=document.createElement('div');node.className='bubble '+kind;node.textContent=text;chat.appendChild(node);chat.scrollTop=chat.scrollHeight;}
+document.getElementById('form').addEventListener('submit',event=>{event.preventDefault();const text=input.value.trim();if(!text)return;addBubble(text,'user');input.value='';addBubble('Сообщение отображено в прототипе. Искусственный интеллект пока не подключён.','assistant');});
+document.getElementById('mic').addEventListener('click',()=>{const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){status.textContent='Голосовой ввод через сайт недоступен в этом Safari. Нажми микрофон на клавиатуре iPhone.';input.focus();return;}const recognition=new Recognition();recognition.lang='ru-RU';recognition.interimResults=false;recognition.onstart=()=>status.textContent='Слушаю…';recognition.onresult=event=>{input.value=event.results[0][0].transcript;status.textContent='Речь распознана. Нажми «Отправить».';};recognition.onerror=()=>status.textContent='Не удалось распознать речь. Попробуй микрофон клавиатуры iPhone.';recognition.onend=()=>{if(status.textContent==='Слушаю…')status.textContent='Ожидаю команду.';};recognition.start();});
+document.getElementById('bluetooth').addEventListener('click',()=>{document.getElementById('device-status').textContent='Открой Настройки iPhone → Bluetooth и выбери Капсулу, если она доступна для сопряжения. Safari не может напрямую управлять настройками колонки.';});
+document.getElementById('music').addEventListener('click',()=>{document.getElementById('device-status').textContent='Скажи колонке: «Маруся, включи музыку». Это штатная команда VK Капсулы Мини.';});
 </script>
 </body>
 </html>
